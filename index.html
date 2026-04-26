@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Portofolio Saya | Junior Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="home-page" class="content-section">
+        <header>
+            <div class="profile-header">
+                <div class="avatar">
+                    <img src="foto-saya.jpg" alt="Foto Profil Saya">
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <div class="card">
+                <div class="card-content">
+                    <h1>Halo Saya <span style="color: #6366f1;">M Fahri</span></h1>
+                    <p style="color: #94a3b8; line-height: 1.6; font-size: 0.95rem;">
+                        Saya adalah pribadi yang disiplin, bertanggung jawab, dan selalu berusaha berkembang. Saya mampu bekerja secara mandiri maupun dalam tim, serta memiliki semangat tinggi untuk belajar hal baru. Bagi saya, setiap pengalaman adalah kesempatan untuk menjadi lebih baik.
+                    </p>
+                </div>
+            </div>
+        </main>
+    </section>
+
+  <section id="tentang-page" class="content-section hidden">
+    <main class="container" style="padding-top: 40px;">
+        <h2 class="section-label">Tentang Saya</h2>
+        <div class="card">
+            <div class="card-content">
+                <p>
+                   Saya adalah individu yang memiliki semangat belajar tinggi dan mudah beradaptasi. Saya terbiasa bekerja dengan fokus, teliti, dan bertanggung jawab dalam setiap hal yang saya lakukan.
+                </p>
+            </div>
+        </div>
+    </main>
+</section>
+
+
+<section id="kontak-page" class="content-section hidden">
+    <main class="container" style="padding-top: 40px;">
+        <h2 class="section-label">Hubungi Saya</h2>
+        <div class="card">
+            <div class="card-content">
+                <form id="my-form">
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" name="name" id="full-name" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Alamat Email</label>
+                        <input type="email" name="email" id="email-address" placeholder="nama@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Pesan</label>
+                        <textarea name="message" id="message-content" rows="4" placeholder="Tulis pesan Anda..." required></textarea>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: center; margin-top: 10px;">
+                        <button type="submit" id="status-button" class="btn-project-sm" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-paper-plane"></i> Kirim Pesan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+</section>
+
+
+
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-target="home-page"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="#" class="nav-item" data-target="tentang-page"><i class="fas fa-user"></i><span>Tentang</span></a>
+        <a href="#" class="nav-item" data-target="kontak-page"><i class="fas fa-envelope"></i><span>Kontak</span></a>
+    </nav>
+
+    <script>
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.content-section');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.getAttribute('data-target');
+                tampilkanHalaman(target);
+            });
+        });
+
+        function tampilkanHalaman(idHalaman) {
+            sections.forEach(s => s.classList.add('hidden'));
+            const targetSection = document.getElementById(idHalaman);
+            if(targetSection) targetSection.classList.remove('hidden');
+
+            navItems.forEach(nav => {
+                nav.classList.remove('active');
+                if(nav.getAttribute('data-target') === idHalaman) {
+                    nav.classList.add('active');
+                }
+            });
+            window.scrollTo(0,0);
+        }
+    </script>
+   <script>
+  var form = document.getElementById("my-form");
+  
+  async function handleSubmit(event) {
+    event.preventDefault();
+    var status = document.getElementById("status-button");
+    var data = new FormData(event.target);
+
+    // Animasi tombol pas loading
+    status.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+    status.disabled = true; 
+    status.style.opacity = "0.7";
+
+    fetch("https://formspree.io/f/xkokeezo", {
+      method: "POST",
+      body: data,
+      headers: {
+          'Accept': 'application/json'
+      }
+    }).then(response => {
+      if (response.ok) {
+        // NOTIF POP-UP CAKEP
+        Swal.fire({
+          title: 'Berhasil!',
+          text: 'Pesan Berhasil Dikirim!',
+          icon: 'success',
+          confirmButtonColor: '#6366f1', // Warna ungu sesuai tema lo
+          background: '#1e293b', // Warna gelap sesuai card lo
+          color: '#f8fafc'
+        });
+        
+        form.reset(); 
+        status.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Pesan';
+        status.disabled = false;
+        status.style.opacity = "1";
+      } else {
+        Swal.fire({
+          title: 'Waduh!',
+          text: 'Terjadi kesalahan saat mengirim pesan.',
+          icon: 'error',
+          confirmButtonColor: '#6366f1'
+        });
+      }
+    }).catch(error => {
+      Swal.fire({
+        title: 'Error!',
+        text: 'Koneksi internet bermasalah nih.',
+        icon: 'warning',
+        confirmButtonColor: '#6366f1'
+      });
+    }).finally(() => {
+        status.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Pesan';
+        status.disabled = false;
+        status.style.opacity = "1";
+    });
+  }
+
+  form.addEventListener("submit", handleSubmit)
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</body>
+</html>
